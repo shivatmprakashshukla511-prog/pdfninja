@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PDF Ninja — Merge, Split, Compress & Convert PDFs Free</title>
+<meta name="description" content="Free online PDF tools. Merge PDFs, split PDF pages, compress PDF size, convert PDF to Word. Fast, secure, no signup needed for basic use."/>
+<meta name="keywords" content="pdf merge online free, compress pdf, split pdf, pdf to word converter, pdf tools"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════
+   ROOT & THEME
+═══════════════════════════════════════ */
+:root {
+  --bg: #05080f;
+  --bg2: #090d17;
+  --card: #0d1422;
+  --card2: #111928;
+  --border: #1a2540;
+  --border2: #243050;
+  --accent: #ff3d00;
+  --accent2: #ff6b35;
+  --gold: #f5a623;
+  --text: #e8edf5;
+  --muted: #4a6080;
+  --muted2: #2a3a50;
+  --success: #00e5a0;
+  --r: 16px;
+  --r2: 24px;
+  --shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#fff;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+
+/* ═══════════════════════════════════════
+   LOADER
+═══════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  z-index:9999;gap:20px;
+  transition:opacity .5s,visibility .5s;
+}
+#loader.gone{opacity:0;visibility:hidden;}
+.loader-logo{
+  font-family:'Syne',sans-serif;
+  font-size:2.5rem;font-weight:800;
+  letter-spacing:-.04em;
+}
+.loader-logo .n{color:var(--accent);}
+.loader-track{width:200px;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));animation:lf 1.6s ease forwards;}
+@keyframes lf{to{width:100%;}}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(5,8,15,.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 clamp(1rem,4vw,3rem);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.4rem;font-weight:800;
+  letter-spacing:-.04em;
+}
+.logo .n{color:var(--accent);}
+.logo .slash{color:var(--muted);font-weight:300;}
+
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{font-size:.875rem;color:var(--muted);transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+
+.nav-right{display:flex;align-items:center;gap:.75rem;}
+
+.btn-nav-login{
+  padding:8px 18px;
+  border:1px solid var(--border2);
+  border-radius:99px;
+  font-size:.82rem;font-weight:500;
+  color:var(--text);
+  display:flex;align-items:center;gap:6px;
+  transition:.2s;
+}
+.btn-nav-login:hover{border-color:var(--accent);color:var(--accent);}
+
+.btn-nav-pro{
+  padding:8px 18px;
+  background:var(--accent);
+  border-radius:99px;
+  font-size:.82rem;font-weight:700;
+  color:#fff;
+  transition:.2s;
+}
+.btn-nav-pro:hover{background:var(--accent2);}
+
+.user-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 12px 6px 6px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:99px;
+}
+.user-avatar{
+  width:28px;height:28px;border-radius:50%;
+  object-fit:cover;
+}
+.user-avatar-text{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;color:#fff;
+}
+.user-name{font-size:.82rem;color:var(--text);}
+.pro-badge{
+  padding:2px 8px;
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  border-radius:99px;
+  font-size:.65rem;font-weight:800;
+  color:#000;letter-spacing:.04em;
+}
+
+.ham{display:none;flex-direction:column;gap:5px;width:28px;padding:4px 0;}
+.ham span{display:block;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:6rem clamp(1rem,4vw,3rem) 4rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Animated grid */
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 0%,transparent 100%);
+  opacity:.4;
+}
+/* Red glow */
+#hero::after{
+  content:'';position:absolute;
+  top:20%;left:50%;transform:translateX(-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse,rgba(255,61,0,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:1;max-width:800px;}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,61,0,.08);
+  border:1px solid rgba(255,61,0,.25);
+  border-radius:99px;padding:6px 16px;
+  font-size:.75rem;font-weight:600;
+  color:var(--accent);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeUp .8s 1.8s both;
+}
+.hero-badge::before{
+  content:'';width:6px;height:6px;
+  background:var(--accent);border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+h1.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.8rem,8vw,6rem);
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-.04em;
+  margin-bottom:1.5rem;
+}
+.hero-title .line{display:block;overflow:hidden;}
+.hero-title .word{
+  display:inline-block;
+  animation:slideUp .9s both;
+}
+.hero-title .line:nth-child(1) .word{animation-delay:1.9s;}
+.hero-title .line:nth-child(2) .word{animation-delay:2.05s;}
+.hero-title .accent{
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.15rem);
+  color:var(--muted);font-weight:300;
+  max-width:520px;margin:0 auto 2.5rem;
+  line-height:1.7;
+  animation:fadeUp .8s 2.2s both;
+}
+
+.hero-cta{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  flex-wrap:wrap;
+  animation:fadeUp .8s 2.4s both;
+}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);
+  color:#fff;
+  font-family:'Syne',sans-serif;
+  font-size:.95rem;font-weight:700;
+  padding:14px 28px;
+  border-radius:99px;
+  transition:.25s;
+  box-shadow:0 8px 32px rgba(255,61,0,.3);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,61,0,.4);}
+.btn-primary .arr{transition:transform .25s;}
+.btn-primary:hover .arr{transform:translateX(4px);}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);
+  color:var(--muted);
+  font-size:.9rem;font-weight:500;
+  padding:14px 24px;border-radius:99px;
+  transition:.25s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:clamp(2rem,5vw,4rem);
+  margin-top:4rem;
+  padding-top:2.5rem;
+  border-top:1px solid var(--border);
+  animation:fadeUp .8s 2.6s both;
+}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.6rem,3.5vw,2.2rem);
+  font-weight:800;letter-spacing:-.03em;
+}
+.stat-num span{color:var(--accent);}
+.stat-lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+
+@keyframes slideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══════════════════════════════════════
+   SECTION COMMONS
+═══════════════════════════════════════ */
+section{padding:clamp(4rem,8vw,7rem) clamp(1rem,4vw,3rem);}
+.container{max-width:1280px;margin:0 auto;}
+.sec-tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.75rem;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem;}
+.sec-sub{font-size:.95rem;color:var(--muted);font-weight:300;max-width:480px;line-height:1.7;}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+.d4{transition-delay:.4s;}.d5{transition-delay:.5s;}.d6{transition-delay:.6s;}
+
+/* ═══════════════════════════════════════
+   TOOLS SECTION
+═══════════════════════════════════════ */
+#tools{background:var(--bg2);}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.25rem;
+  margin-top:3rem;
+}
+
+.tool-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  overflow:hidden;
+  transition:.3s;
+  cursor:pointer;
+  position:relative;
+}
+.tool-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,61,0,.06),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.tool-card:hover{border-color:rgba(255,61,0,.4);transform:translateY(-6px);box-shadow:var(--shadow);}
+.tool-card:hover::before{opacity:1;}
+
+.tool-header{
+  padding:2rem 2rem 1.5rem;
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.tool-icon{
+  width:56px;height:56px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+  border:1px solid var(--border);
+  transition:border-color .3s;
+}
+.tool-card:hover .tool-icon{border-color:var(--accent);}
+
+.tool-arrow{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.9rem;
+  transition:.25s;
+}
+.tool-card:hover .tool-arrow{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(45deg);}
+
+.tool-body{padding:0 2rem 2rem;}
+.tool-name{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.5rem;}
+.tool-desc{font-size:.85rem;color:var(--muted);line-height:1.65;}
+.tool-badge{
+  display:inline-block;margin-top:1rem;
+  padding:3px 10px;border-radius:99px;
+  font-size:.7rem;font-weight:600;
+  background:rgba(0,229,160,.1);color:var(--success);
+  border:1px solid rgba(0,229,160,.2);
+}
+.tool-badge.pro-only{background:rgba(245,166,35,.1);color:var(--gold);border-color:rgba(245,166,35,.2);}
+
+/* ═══════════════════════════════════════
+   UPLOAD / WORK AREA
+═══════════════════════════════════════ */
+#workspace{
+  background:var(--bg);
+  display:none;
+}
+#workspace.active{display:block;}
+
+.workspace-inner{max-width:800px;margin:0 auto;}
+
+.tool-selector{
+  display:flex;gap:.5rem;flex-wrap:wrap;
+  margin-bottom:2rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  padding:.75rem;
+}
+.sel-btn{
+  flex:1;min-width:120px;
+  padding:.65rem 1rem;
+  border-radius:14px;
+  font-size:.82rem;font-weight:600;
+  color:var(--muted);
+  transition:.2s;
+  text-align:center;
+}
+.sel-btn.active{background:var(--accent);color:#fff;}
+.sel-btn:hover:not(.active){background:var(--card2);color:var(--text);}
+
+.drop-zone{
+  border:2px dashed var(--border2);
+  border-radius:var(--r2);
+  padding:3rem 2rem;
+  text-align:center;
+  transition:.3s;
+  background:var(--card);
+  cursor:pointer;
+  position:relative;
+}
+.drop-zone.drag-over{border-color:var(--accent);background:rgba(255,61,0,.05);}
+.drop-icon{font-size:3rem;margin-bottom:1rem;display:block;}
+.drop-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.drop-sub{font-size:.85rem;color:var(--muted);}
+.drop-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+
+.files-list{
+  display:flex;flex-direction:column;gap:.5rem;
+  margin-top:1.25rem;
+}
+.file-item{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.75rem 1rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.file-icon{font-size:1.2rem;flex-shrink:0;}
+.file-name{font-size:.85rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.file-size{font-size:.75rem;color:var(--muted);flex-shrink:0;}
+.file-remove{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(255,61,0,.1);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;flex-shrink:0;transition:.2s;
+}
+.file-remove:hover{background:var(--accent);color:#fff;}
+
+.options-row{
+  display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap;
+  align-items:center;
+}
+.opt-input{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.6rem 1rem;
+  color:var(--text);font-size:.85rem;font-family:inherit;outline:none;
+  transition:border-color .2s;flex:1;min-width:200px;
+}
+.opt-input:focus{border-color:var(--accent);}
+
+.btn-process{
+  width:100%;margin-top:1.5rem;
+  padding:1rem;
+  background:var(--accent);
+  color:#fff;
+  font-family:'Syne',sans-serif;
+  font-size:1rem;font-weight:700;
+  border-radius:var(--r);
+  transition:.25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 32px rgba(255,61,0,.25);
+}
+.btn-process:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(255,61,0,.35);}
+.btn-process:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+.result-box{
+  display:none;
+  margin-top:1.5rem;
+  padding:1.5rem;
+  background:rgba(0,229,160,.06);
+  border:1px solid rgba(0,229,160,.2);
+  border-radius:var(--r);
+  text-align:center;
+}
+.result-box.show{display:block;}
+.result-icon{font-size:2.5rem;margin-bottom:.75rem;}
+.result-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--success);margin-bottom:.5rem;}
+.result-sub{font-size:.85rem;color:var(--muted);margin-bottom:1rem;}
+.btn-download{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--success);color:#000;
+  font-weight:700;font-size:.9rem;
+  padding:.75rem 1.5rem;border-radius:99px;
+  transition:.2s;
+}
+.btn-download:hover{transform:translateY(-2px);}
+
+.progress-bar{
+  display:none;
+  height:4px;background:var(--border);border-radius:2px;
+  overflow:hidden;margin-top:1rem;
+}
+.progress-bar.show{display:block;}
+.progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  border-radius:2px;
+  transition:width .3s;
+}
+
+/* ═══════════════════════════════════════
+   PRICING
+═══════════════════════════════════════ */
+#pricing{background:var(--bg2);}
+
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+  margin-top:3rem;
+  max-width:800px;margin-left:auto;margin-right:auto;
+}
+
+.price-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  padding:2.5rem;
+  position:relative;
+  transition:.3s;
+}
+.price-card.popular{
+  border-color:var(--accent);
+  background:linear-gradient(135deg,rgba(255,61,0,.06),var(--card));
+}
+.price-card:hover{transform:translateY(-6px);}
+
+.popular-tag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--accent);
+  color:#fff;
+  padding:4px 16px;border-radius:99px;
+  font-size:.72rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.06em;
+  white-space:nowrap;
+}
+
+.price-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.price-amount{
+  font-family:'Syne',sans-serif;
+  font-size:3rem;font-weight:800;letter-spacing:-.04em;
+  margin-bottom:.25rem;
+}
+.price-amount span{font-size:1.2rem;font-weight:400;color:var(--muted);}
+.price-period{font-size:.82rem;color:var(--muted);margin-bottom:2rem;}
+
+.price-features{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem;}
+.price-features li{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.88rem;color:var(--muted);
+}
+.price-features li::before{
+  content:'✓';
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(0,229,160,.12);
+  color:var(--success);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:700;flex-shrink:0;
+}
+.price-features li.no::before{content:'×';background:rgba(255,61,0,.1);color:var(--accent);}
+
+.btn-price{
+  width:100%;padding:12px;
+  border-radius:99px;
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;
+  transition:.2s;
+}
+.btn-price.primary{background:var(--accent);color:#fff;}
+.btn-price.primary:hover{background:var(--accent2);}
+.btn-price.outline{border:1px solid var(--border2);color:var(--muted);}
+.btn-price.outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ═══════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════ */
+#how{background:var(--bg);}
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.step-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r2);padding:2rem;
+  position:relative;transition:.3s;
+}
+.step-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+.step-num{
+  font-family:'Syne',sans-serif;
+  font-size:3.5rem;font-weight:800;letter-spacing:-.04em;
+  color:var(--muted2);line-height:1;margin-bottom:1rem;
+}
+.step-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.step-desc{font-size:.85rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+#testimonials{background:var(--bg2);}
+
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.25rem;margin-top:3rem;
+}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r2);padding:2rem;
+  transition:.3s;
+}
+.testi-card:hover{border-color:var(--border2);transform:translateY(-4px);}
+.stars{color:#f5a623;font-size:.9rem;margin-bottom:1rem;}
+.testi-quote{font-size:.88rem;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:1.5rem;}
+.testi-author{display:flex;align-items:center;gap:.75rem;}
+.testi-av{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:#fff;
+}
+.testi-name{font-size:.88rem;font-weight:600;}
+.testi-role{font-size:.75rem;color:var(--muted);}
+
+/* ═══════════════════════════════════════
+   AUTH MODAL
+═══════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(8px);
+  z-index:500;
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  padding:2.5rem;
+  width:100%;max-width:400px;
+  position:relative;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{transform:scale(.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--card2);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:.2s;
+}
+.modal-close:hover{background:var(--accent);color:#fff;}
+.modal-logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:.25rem;}
+.modal-logo .n{color:var(--accent);}
+.modal-sub{font-size:.85rem;color:var(--muted);margin-bottom:2rem;}
+
+.btn-google{
+  width:100%;padding:13px;
+  background:#fff;color:#1f1f1f;
+  border-radius:12px;
+  font-size:.9rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:.2s;margin-bottom:1rem;
+}
+.btn-google:hover{background:#f1f3f4;transform:translateY(-1px);}
+.google-icon{
+  width:20px;height:20px;
+}
+
+.divider{
+  text-align:center;font-size:.75rem;color:var(--muted);
+  position:relative;margin:1rem 0;
+}
+.divider::before,.divider::after{
+  content:'';position:absolute;top:50%;
+  width:calc(50% - 30px);height:1px;
+  background:var(--border);
+}
+.divider::before{left:0;}.divider::after{right:0;}
+
+.modal-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:1rem;line-height:1.5;}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;
+  padding:.8rem 1.5rem;border-radius:12px;
+  font-size:.88rem;font-weight:600;
+  z-index:999;
+  opacity:0;pointer-events:none;
+  transform:translateY(8px);
+  transition:.3s;
+}
+#toast.show{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  padding:3rem clamp(1rem,4vw,3rem);
+  border-top:1px solid var(--border);
+}
+.footer-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;}
+.footer-logo .n{color:var(--accent);}
+.footer-copy{font-size:.8rem;color:var(--muted);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.8rem;color:var(--muted);transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+
+/* ═══════════════════════════════════════
+   SCROLL TOP
+═══════════════════════════════════════ */
+#scrollTop{
+  position:fixed;bottom:2rem;right:2rem;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;z-index:50;
+  opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:.3s;box-shadow:0 8px 24px rgba(255,61,0,.3);
+}
+#scrollTop.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+#scrollTop:hover{transform:translateY(-3px);}
+
+/* ═══════════════════════════════════════
+   LIMIT BANNER
+═══════════════════════════════════════ */
+.limit-banner{
+  background:linear-gradient(135deg,rgba(245,166,35,.1),rgba(255,61,0,.1));
+  border:1px solid rgba(245,166,35,.3);
+  border-radius:var(--r);padding:1rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;
+}
+.limit-text{font-size:.88rem;color:var(--gold);}
+.btn-upgrade-sm{
+  padding:6px 16px;background:var(--gold);color:#000;
+  border-radius:99px;font-size:.78rem;font-weight:700;
+  transition:.2s;white-space:nowrap;
+}
+.btn-upgrade-sm:hover{background:var(--accent);color:#fff;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .ham{display:flex;}
+  .hero-stats{gap:1.5rem;}
+  .pricing-grid{max-width:100%;}
+}
+@media(max-width:480px){
+  .hero-stats{flex-wrap:wrap;justify-content:center;}
+  .footer-inner{flex-direction:column;align-items:flex-start;}
+  .tool-selector{flex-direction:column;}
+  .sel-btn{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">PDF<span class="n">NINJA</span></div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">PDF<span class="n">NINJA</span> <span class="slash">/</span></a>
+    <ul class="nav-links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <div class="nav-right" id="navRight">
+      <button class="btn-nav-login" onclick="openAuth()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Sign In
+      </button>
+      <button class="btn-nav-pro" onclick="openAuth()">Go Pro ↗</button>
+    </div>
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Free Online PDF Tools — No Signup Required</div>
+
+    <h1 class="hero-title">
+      <span class="line"><span class="word">Your PDF</span></span>
+      <span class="line"><span class="word"><span class="accent">Ninja</span></span></span>
+      <span class="line"><span class="word">Toolkit</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Merge, split, compress and convert PDFs in seconds. Fast, secure, and free to start. No software installation needed.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#workspace-section" class="btn-primary" onclick="scrollToTools()">
+        Start Using Free <span class="arr">→</span>
+      </a>
+      <a href="#pricing" class="btn-ghost">View Pro Plans</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2M<span>+</span></div>
+        <div class="stat-lbl">PDFs Processed</div>
+      </div>
+      <div>
+        <div class="stat-num">150<span>k</span></div>
+        <div class="stat-lbl">Happy Users</div>
+      </div>
+      <div>
+        <div class="stat-num">99<span>%</span></div>
+        <div class="stat-lbl">Uptime</div>
+      </div>
+      <div>
+        <div class="stat-num">0<span>₹</span></div>
+        <div class="stat-lbl">To Start</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOL CARDS -->
+<section id="tools">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-tag">PDF Tools</span>
+      <h2 class="sec-title">Everything you need<br>for your PDFs</h2>
+      <p class="sec-sub">Professional-grade tools that work right in your browser. No installations, no accounts needed to start.</p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card reveal d1" onclick="openTool('merge')">
+        <div class="tool-header">
+          <div class="tool-icon">📄</div>
+          <div class="tool-arrow">↗</div>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">Merge PDF</div>
+          <div class="tool-desc">Combine multiple PDF files into one document. Drag to reorder pages. Fast and lossless.</div>
+          <span class="tool-badge">Free — 3/day</span>
+        </div>
+      </div>
+
+      <div class="tool-card reveal d2" onclick="openTool('split')">
+        <div class="tool-header">
+          <div class="tool-icon">✂️</div>
+          <div class="tool-arrow">↗</div>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">Split PDF</div>
+          <div class="tool-desc">Extract specific pages or split into multiple files. Supports custom page ranges like 1-3, 5, 7-9.</div>
+          <span class="tool-badge">Free — 3/day</span>
+        </div>
+      </div>
+
+      <div class="tool-card reveal d3" onclick="openTool('compress')">
+        <div class="tool-header">
+          <div class="tool-icon">🗜️</div>
+          <div class="tool-arrow">↗</div>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">Compress PDF</div>
+          <div class="tool-desc">Reduce PDF file size while maintaining quality. Perfect for email attachments and uploads.</div>
+          <span class="tool-badge">Free — 3/day</span>
+        </div>
+      </div>
+
+      <div class="tool-card reveal d4" onclick="openTool('convert')">
+        <div class="tool-header">
+          <div class="tool-icon">📝</div>
+          <div class="tool-arrow">↗</div>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">PDF to Word</div>
+          <div class="tool-desc">Convert PDF documents to editable Word (.docx) files. Preserves text formatting and layout.</div>
+          <span class="tool-badge pro-only">Pro Feature</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSPACE -->
+<section id="workspace-section" style="background:var(--bg);padding:4rem clamp(1rem,4vw,3rem);">
+  <div class="container">
+    <div id="workspace" class="active">
+      <div class="workspace-inner">
+        <div class="reveal">
+          <span class="sec-tag">Work Area</span>
+          <h2 class="sec-title" style="margin-bottom:2rem;">Process your PDF</h2>
+        </div>
+
+        <!-- Limit banner for free users -->
+        <div class="limit-banner" id="limitBanner" style="display:none;">
+          <span class="limit-text">⚡ Free plan: <span id="filesLeft">3</span> operations remaining today</span>
+          <button class="btn-upgrade-sm" onclick="openAuth()">Upgrade to Pro</button>
+        </div>
+
+        <!-- Tool selector tabs -->
+        <div class="tool-selector reveal">
+          <button class="sel-btn active" data-tool="merge" onclick="switchTool('merge',this)">📄 Merge</button>
+          <button class="sel-btn" data-tool="split" onclick="switchTool('split',this)">✂️ Split</button>
+          <button class="sel-btn" data-tool="compress" onclick="switchTool('compress',this)">🗜️ Compress</button>
+          <button class="sel-btn" data-tool="convert" onclick="switchTool('convert',this)">📝 PDF→Word</button>
+        </div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone reveal" id="dropZone">
+          <input type="file" class="drop-input" id="fileInput" accept=".pdf" multiple/>
+          <span class="drop-icon">📁</span>
+          <div class="drop-title">Drop your PDF files here</div>
+          <div class="drop-sub">or click to browse • Max 20MB per file • PDF format only</div>
+        </div>
+
+        <!-- Files list -->
+        <div class="files-list" id="filesList"></div>
+
+        <!-- Tool options -->
+        <div class="options-row" id="optionsRow" style="display:none;">
+          <input class="opt-input" id="splitPages" placeholder="Page ranges e.g. 1-3,5,7-9 (empty = all pages)" style="display:none;"/>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Process button -->
+        <button class="btn-process" id="processBtn" onclick="processFile()" style="display:none;">
+          <span id="processBtnText">Process PDF</span>
+          <span>→</span>
+        </button>
+
+        <!-- Result -->
+        <div class="result-box" id="resultBox">
+          <div class="result-icon">✅</div>
+          <div class="result-title" id="resultTitle">Done!</div>
+          <div class="result-sub" id="resultSub">Your file is ready to download.</div>
+          <a class="btn-download" id="downloadBtn" href="#" download>
+            ⬇ Download File
+          </a>
+        </div>
+
+        <!-- Login required -->
+        <div id="loginRequired" style="display:none;text-align:center;padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);margin-top:1rem;">
+          <div style="font-size:2rem;margin-bottom:.75rem;">🔒</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Sign in to continue</div>
+          <div style="font-size:.85rem;color:var(--muted);margin-bottom:1.25rem;">Free users get 3 operations per day. No credit card needed.</div>
+          <button class="btn-primary" onclick="openAuth()">Sign in with Google →</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+      <span class="sec-tag">Simple Process</span>
+      <h2 class="sec-title">Done in 3 steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal d1">
+        <div class="step-num">01</div>
+        <div class="step-title">Upload your PDF</div>
+        <div class="step-desc">Drag & drop or click to select. Supports files up to 20MB. Your files are encrypted in transit.</div>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">02</div>
+        <div class="step-title">Choose your tool</div>
+        <div class="step-desc">Select merge, split, compress, or convert. Customize options like page ranges or quality level.</div>
+      </div>
+      <div class="step-card reveal d3">
+        <div class="step-num">03</div>
+        <div class="step-title">Download instantly</div>
+        <div class="step-desc">Your processed file downloads immediately. Files are automatically deleted from our servers in 1 hour.</div>
+      </div>
+      <div class="step-card reveal d4">
+        <div class="step-num">🛡️</div>
+        <div class="step-title">100% Secure</div>
+        <div class="step-desc">All processing happens on secure servers. HTTPS encrypted. Your files are never shared or sold.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+      <span class="sec-tag">Pricing</span>
+      <h2 class="sec-title">Simple, honest pricing</h2>
+      <p class="sec-sub" style="margin:0 auto;">Start free. Upgrade when you need more power.</p>
+    </div>
+
+    <div class="pricing-grid reveal d2">
+      <!-- FREE -->
+      <div class="price-card">
+        <div class="price-name">Free</div>
+        <div class="price-amount">₹0</div>
+        <div class="price-period">Forever free</div>
+        <ul class="price-features">
+          <li>3 operations per day</li>
+          <li>Max 5MB file size</li>
+          <li>Merge, Split, Compress</li>
+          <li class="no">PDF to Word</li>
+          <li class="no">No ads removal</li>
+          <li class="no">Batch processing</li>
+        </ul>
+        <button class="btn-price outline" onclick="document.getElementById('workspace-section').scrollIntoView({behavior:'smooth'})">Start Free</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="price-card popular">
+        <div class="popular-tag">⚡ Most Popular</div>
+        <div class="price-name">Pro</div>
+        <div class="price-amount">₹299<span>/mo</span></div>
+        <div class="price-period">Billed monthly • Cancel anytime</div>
+        <ul class="price-features">
+          <li>Unlimited operations</li>
+          <li>Max 100MB file size</li>
+          <li>All tools including PDF→Word</li>
+          <li>Zero ads experience</li>
+          <li>Batch processing</li>
+          <li>Priority processing</li>
+        </ul>
+        <button class="btn-price primary" onclick="startPayment()">Get Pro Now →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+      <span class="sec-tag">Reviews</span>
+      <h2 class="sec-title">Loved by thousands</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal d1">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"Finally a PDF tool that actually works on mobile! Merged 8 files in seconds for my college project. 100% free and no watermarks."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#ff3d00,#ff6b35)">RK</div>
+          <div><div class="testi-name">Rahul Kumar</div><div class="testi-role">Engineering Student, Delhi</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"The compression is insane — reduced a 45MB file to 8MB without any visible quality loss. Our entire office switched to PDF Ninja."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0099ff,#00e5a0)">PS</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Office Manager, Mumbai</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d3">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"Pro plan is worth every rupee. Unlimited conversions, no watermarks, and the PDF to Word accuracy is surprisingly good for scanned docs."</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#6d28d9,#f5a623)">AM</div>
+          <div><div class="testi-name">Aditya Mehta</div><div class="testi-role">Freelance Designer, Bangalore</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">PDF<span class="n">NINJA</span></div>
+    <div class="footer-copy">© 2025 PDF Ninja. All rights reserved. Files deleted after 1 hour.</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" onclick="closeAuthOnBg(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuth()">×</button>
+    <div class="modal-logo">PDF<span class="n">NINJA</span></div>
+    <div class="modal-sub">Sign in to start processing PDFs</div>
+
+    <a href="/auth/google" class="btn-google">
+      <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </a>
+
+    <div class="modal-note">
+      By signing in you agree to our Terms of Service and Privacy Policy. Free plan: 3 operations/day.
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+const API = '';  // Same origin
+let currentTool = 'merge';
+let selectedFiles = [];
+let currentUser = null;
+let downloadUrl = null;
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+window.addEventListener('load', async () => {
+  setTimeout(() => document.getElementById('loader').classList.add('gone'), 1700);
+  await fetchUser();
+  initDropZone();
+  initScrollObserver();
+  initScrollTop();
+});
+
+/* ══════════════════════════════════════
+   FETCH USER
+══════════════════════════════════════ */
+async function fetchUser() {
+  try {
+    const res = await fetch('/api/me', {credentials:'include'});
+    const data = await res.json();
+    if (data.logged_in) {
+      currentUser = data;
+      updateNavUser(data);
+      updateLimitBanner(data);
+    }
+  } catch(e) {}
+}
+
+function updateNavUser(user) {
+  const nr = document.getElementById('navRight');
+  const pic = user.picture
+    ? `<img src="${user.picture}" class="user-avatar" alt=""/>`
+    : `<div class="user-avatar-text">${user.name[0].toUpperCase()}</div>`;
+  const pro = user.is_pro ? '<span class="pro-badge">PRO</span>' : '';
+  nr.innerHTML = `
+    <div class="user-pill">
+      ${pic}
+      <span class="user-name">${user.name.split(' ')[0]}</span>
+      ${pro}
+    </div>
+    <button class="btn-nav-login" onclick="doLogout()">Logout</button>
+    ${!user.is_pro ? `<button class="btn-nav-pro" onclick="startPayment()">Go Pro ↗</button>` : ''}
+  `;
+}
+
+function updateLimitBanner(user) {
+  const banner = document.getElementById('limitBanner');
+  if (!user.is_pro) {
+    const left = Math.max(0, user.daily_limit - user.files_today);
+    document.getElementById('filesLeft').textContent = left;
+    banner.style.display = 'flex';
+  }
+}
+
+/* ══════════════════════════════════════
+   TOOL NAVIGATION
+══════════════════════════════════════ */
+function openTool(tool) {
+  document.getElementById('workspace-section').scrollIntoView({behavior:'smooth'});
+  switchTool(tool, document.querySelector(`[data-tool="${tool}"]`));
+}
+
+function scrollToTools() {
+  document.getElementById('workspace-section').scrollIntoView({behavior:'smooth'});
+}
+
+function switchTool(tool, btn) {
+  currentTool = tool;
+  selectedFiles = [];
+  renderFiles();
+  resetResult();
+
+  document.querySelectorAll('.sel-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  const splitOpt = document.getElementById('splitPages');
+  splitOpt.style.display = tool === 'split' ? 'block' : 'none';
+  document.getElementById('optionsRow').style.display = tool === 'split' ? 'flex' : 'none';
+
+  const fileInput = document.getElementById('fileInput');
+  fileInput.multiple = tool === 'merge';
+
+  const btnTexts = {
+    merge:'Merge PDFs →',
+    split:'Split PDF →',
+    compress:'Compress PDF →',
+    convert:'Convert to Word →'
+  };
+  document.getElementById('processBtnText').textContent = btnTexts[tool];
+}
+
+/* ══════════════════════════════════════
+   DROP ZONE
+══════════════════════════════════════ */
+function initDropZone() {
+  const zone = document.getElementById('dropZone');
+  const input = document.getElementById('fileInput');
+
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    addFiles(Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf'));
+  });
+
+  input.addEventListener('change', () => {
+    addFiles(Array.from(input.files));
+    input.value = '';
+  });
+}
+
+function addFiles(files) {
+  if (currentTool !== 'merge') {
+    selectedFiles = [files[0]];
+  } else {
+    selectedFiles = [...selectedFiles, ...files];
+  }
+  renderFiles();
+}
+
+function renderFiles() {
+  const list = document.getElementById('filesList');
+  const btn  = document.getElementById('processBtn');
+  const login = document.getElementById('loginRequired');
+
+  list.innerHTML = '';
+  if (!selectedFiles.length) {
+    btn.style.display = 'none';
+    login.style.display = 'none';
+    return;
+  }
+
+  selectedFiles.forEach((f, i) => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+    item.innerHTML = `
+      <span class="file-icon">📄</span>
+      <span class="file-name">${f.name}</span>
+      <span class="file-size">${formatSize(f.size)}</span>
+      <button class="file-remove" onclick="removeFile(${i})">×</button>
+    `;
+    list.appendChild(item);
+  });
+
+  if (!currentUser) {
+    btn.style.display = 'none';
+    login.style.display = 'block';
+  } else {
+    login.style.display = 'none';
+    btn.style.display = 'flex';
+  }
+}
+
+function removeFile(idx) {
+  selectedFiles.splice(idx, 1);
+  renderFiles();
+  resetResult();
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+
+/* ══════════════════════════════════════
+   PROCESS
+══════════════════════════════════════ */
+async function processFile() {
+  if (!selectedFiles.length) { showToast('Please select a file first', true); return; }
+  if (!currentUser) { openAuth(); return; }
+
+  const btn = document.getElementById('processBtn');
+  const progress = document.getElementById('progressBar');
+  const fill = document.getElementById('progressFill');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span>Processing...</span><span>⏳</span>';
+  progress.classList.add('show');
+  resetResult();
+
+  // Animate progress
+  let pct = 0;
+  const ticker = setInterval(() => {
+    pct = Math.min(pct + Math.random() * 15, 85);
+    fill.style.width = pct + '%';
+  }, 300);
+
+  try {
+    const fd = new FormData();
+    const endpoints = {
+      merge: '/api/merge',
+      split: '/api/split',
+      compress: '/api/compress',
+      convert: '/api/pdf-to-word'
+    };
+
+    if (currentTool === 'merge') {
+      selectedFiles.forEach(f => fd.append('files', f));
+    } else {
+      fd.append('file', selectedFiles[0]);
+      if (currentTool === 'split') {
+        fd.append('pages', document.getElementById('splitPages').value || 'all');
+      }
+    }
+
+    const res = await fetch(endpoints[currentTool], {
+      method: 'POST',
+      body: fd,
+      credentials: 'include'
+    });
+
+    clearInterval(ticker);
+    fill.style.width = '100%';
+
+    if (!res.ok) {
+      const err = await res.json();
+      if (res.status === 403) {
+        showToast('Daily limit reached! Upgrade to Pro for unlimited access.', true);
+        openAuth();
+      } else {
+        throw new Error(err.detail || 'Processing failed');
+      }
+      btn.disabled = false;
+      btn.innerHTML = `<span id="processBtnText">${getToolLabel()}</span><span>→</span>`;
+      progress.classList.remove('show');
+      return;
+    }
+
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+
+    // Show result
+    const resultBox = document.getElementById('resultBox');
+    const dl = document.getElementById('downloadBtn');
+    const titles = {
+      merge: 'PDFs Merged Successfully!',
+      split: 'PDF Split Successfully!',
+      compress: 'PDF Compressed!',
+      convert: 'Converted to Word!'
+    };
+    const ext = currentTool === 'convert' ? 'docx' : currentTool === 'split' ? 'zip' : 'pdf';
+    const fname = `pdfninja_${currentTool}.${ext}`;
+
+    // Check compression savings
+    let sub = 'Your file is ready to download.';
+    if (currentTool === 'compress') {
+      const saved = res.headers.get('X-Saved-Percent');
+      if (saved) sub = `Reduced by ${saved}% — download your compressed file.`;
+    }
+
+    document.getElementById('resultTitle').textContent = titles[currentTool];
+    document.getElementById('resultSub').textContent = sub;
+    dl.href = url;
+    dl.download = fname;
+    resultBox.classList.add('show');
+
+    // Update limit banner
+    await fetchUser();
+    showToast('✅ Done! File ready to download.');
+
+  } catch(e) {
+    clearInterval(ticker);
+    showToast(e.message || 'Something went wrong. Try again.', true);
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = `<span id="processBtnText">${getToolLabel()}</span><span>→</span>`;
+  setTimeout(() => { fill.style.width = '0'; progress.classList.remove('show'); }, 800);
+}
+
+function getToolLabel() {
+  const labels = {merge:'Merge PDFs →',split:'Split PDF →',compress:'Compress PDF →',convert:'Convert to Word →'};
+  return labels[currentTool];
+}
+
+function resetResult() {
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+/* ══════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════ */
+function openAuth() { document.getElementById('authModal').classList.add('open'); }
+function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+function closeAuthOnBg(e) { if (e.target === document.getElementById('authModal')) closeAuth(); }
+
+async function doLogout() {
+  await fetch('/auth/logout', {method:'POST', credentials:'include'});
+  currentUser = null;
+  location.reload();
+}
+
+/* ══════════════════════════════════════
+   PAYMENT — RAZORPAY
+══════════════════════════════════════ */
+async function startPayment() {
+  if (!currentUser) { openAuth(); return; }
+
+  try {
+    const res = await fetch('/api/payment/create-order', {
+      method:'POST', credentials:'include'
+    });
+    if (!res.ok) throw new Error('Payment setup failed');
+    const order = await res.json();
+
+    const options = {
+      key: order.key,
+      amount: order.amount,
+      currency: order.currency,
+      name: 'PDF Ninja',
+      description: 'Pro Plan — Monthly',
+      order_id: order.order_id,
+      handler: async function(response) {
+        const verify = await fetch('/api/payment/verify', {
+          method:'POST',
+          credentials:'include',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(response)
+        });
+        const result = await verify.json();
+        if (result.success) {
+          showToast('🎉 Pro activated! Enjoy unlimited access.');
+          await fetchUser();
+        }
+      },
+      prefill: { email: currentUser.email, name: currentUser.name },
+      theme: { color: '#ff3d00' }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+  } catch(e) {
+    showToast('Payment setup failed. Try again.', true);
+  }
+}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+function showToast(msg, isErr=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isErr ? '#ff3d00' : '#00e5a0';
+  t.style.color = isErr ? '#fff' : '#000';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+/* ══════════════════════════════════════
+   SCROLL OBSERVER
+══════════════════════════════════════ */
+function initScrollObserver() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* ══════════════════════════════════════
+   SCROLL TOP
+══════════════════════════════════════ */
+function initScrollTop() {
+  const btn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 500));
+}
+
+/* ══════════════════════════════════════
+   CHECK URL PARAMS
+══════════════════════════════════════ */
+if (new URLSearchParams(location.search).get('loggedin')) {
+  history.replaceState({}, '', '/');
+  setTimeout(() => showToast('✅ Signed in successfully!'), 500);
+}
+</script>
+
+<!-- Razorpay SDK (loads only when needed) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+
+</body>
+</html>
